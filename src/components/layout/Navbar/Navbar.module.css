@@ -65,6 +65,24 @@
   overflow-y: auto;
 }
 
+.menuAll {
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.greeting {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
 .menuStatus {
   padding: 10px 12px;
   color: var(--color-text-muted);

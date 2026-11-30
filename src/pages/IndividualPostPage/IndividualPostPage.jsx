@@ -64,7 +64,7 @@ function IndividualPostPage() {
 
   return (
     <article key={post.id} className={styles.post}>
-      <Link to="/" className={styles.back}>
+      <Link to="/posts" className={styles.back}>
         All posts
       </Link>
 

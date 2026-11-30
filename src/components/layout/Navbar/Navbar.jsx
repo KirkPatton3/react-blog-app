@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
 import { ThemeContext } from '../../../context/ThemeContext.js';
+import { AuthContext } from '../../../context/AuthContext.js';
 import { getPosts } from '../../../api/blogAPI.js';
 import styles from './Navbar.module.css';
 
@@ -22,13 +23,14 @@ function menuLinkClass({ isActive }) {
 
 function Navbar() {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const { user, logout } = useContext(AuthContext);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
   const buttonRef = useRef(null);
 
   const { pathname } = useLocation();
-  const onPostPage = pathname.startsWith('/posts/');
+  const onPostPage = pathname === '/posts' || pathname.startsWith('/posts/');
 
   const [posts, setPosts] = useState([]);
   const [postsError, setPostsError] = useState(false);
@@ -107,6 +109,16 @@ function Navbar() {
   if (menuOpen) {
     postsMenu = (
       <ul id="posts-menu" className={styles.menu}>
+        <li className={styles.menuAll}>
+          <NavLink
+            to="/posts"
+            end
+            className={menuLinkClass}
+            onClick={() => setMenuOpen(false)}
+          >
+            All posts
+          </NavLink>
+        </li>
         {posts.length === 0 && (
           <li className={styles.menuStatus}>
             {postsError ? 'Could not load posts.' : 'Loading posts...'}
@@ -152,6 +164,19 @@ function Navbar() {
       <NavLink to="/contact" className={linkClass}>
         Contact
       </NavLink>
+
+      {user ? (
+        <div className={styles.account}>
+          <span className={styles.greeting}>Hi, {user.username}</span>
+          <button type="button" className={styles.link} onClick={logout}>
+            Log out
+          </button>
+        </div>
+      ) : (
+        <NavLink to="/login" className={linkClass}>
+          Login
+        </NavLink>
+      )}
 
       <button
         type="button"
