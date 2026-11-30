@@ -30,7 +30,7 @@ function HomePage() {
         <p className={styles.eyebrow}>Welcome to Kirks Blog</p>
         <h2 className={styles.title}>Blog posts</h2>
         <p className={styles.lead}>
-          Kirks Blog is a place to browse short posts and you can share your thoughts in the comments.
+          This is a place to browse through short blog posts and build a community in the comments!
         </p>
 
         {user && (

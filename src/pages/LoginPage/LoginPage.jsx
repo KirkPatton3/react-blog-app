@@ -100,8 +100,7 @@ function LoginPage() {
 
       <p className={styles.hint}>
         <strong>Demo account:</strong> username <code>Bret</code> and password{' '}
-        <code>{DEMO_PASSWORD}</code>. Any other JSONPlaceholder username, like{' '}
-        <code>Antonette</code>, works with the same password.
+        <code>{DEMO_PASSWORD}</code>. 
       </p>
 
       {formError && (

@@ -20,7 +20,7 @@ function CommentForm({ postId, author, onAddComment }) {
 
     try {
       const savedComment = await createComment(postId, {
-        name: author.name,
+        name: author.username,
         email: author.email,
         body: text.trim(),
       });
@@ -40,7 +40,7 @@ function CommentForm({ postId, author, onAddComment }) {
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <h4 className={styles.heading}>Leave a comment</h4>
       <p className={styles.author}>
-        Commenting as <strong>{author.name}</strong>
+        Commenting as <strong>{author.username}</strong>
       </p>
 
       <label htmlFor={`comment-${postId}`} className={styles.label}> Comment </label>
