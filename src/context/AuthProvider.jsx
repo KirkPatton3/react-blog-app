@@ -45,10 +45,6 @@ function AuthProvider({ children }) {
         (apiUser) => apiUser.username === account.username
     );
 
-    if (!match){
-        return { success: false, message: 'Incorrect username or password.' };
-    }
-
     
     if(match){
     setUser({
