@@ -1,0 +1,156 @@
+.card {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  background-color: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.intro {
+  margin: 0 0 20px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.intro strong {
+  color: var(--color-text-soft);
+}
+
+.hint {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--color-accent);
+  border-radius: 8px;
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-soft);
+  font-size: 0.925rem;
+  line-height: 1.6;
+}
+
+.hint code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--color-border);
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.formError {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-error);
+  border-radius: 8px;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.input:focus {
+  outline: 2px solid var(--color-accent);
+  border-color: transparent;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.fieldError {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button {
+  align-self: flex-start;
+  border: none;
+  background-color: var(--color-button);
+  color: #ffffff;
+}
+
+.button:hover {
+  background-color: var(--color-button-hover);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-border-strong);
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.secondaryButton:hover {
+  background-color: var(--color-surface-alt);
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 22px 18px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .button,
+  .secondaryButton {
+    align-self: stretch;
+    width: 100%;
+  }
+}
