@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { AuthContext, DEMO_PASSWORD } from '../../context/AuthContext.js';
+import { AuthContext, DEMO_ACCOUNTS } from '../../context/AuthContext.js';
 import styles from './LoginPage.module.css';
 
 const emptyForm = { username: '', password: '' };
@@ -99,8 +99,14 @@ function LoginPage() {
       <p className={styles.intro}>Log in to comment on posts and join the conversation.</p>
 
       <p className={styles.hint}>
-        <strong>Demo account:</strong> username <code>Bret</code> and password{' '}
-        <code>{DEMO_PASSWORD}</code>. 
+        <strong>Demo account:</strong>
+        <ul className = {styles.hintList}>
+            {DEMO_ACCOUNTS.map((account) => (
+                <li key = {account.username}>
+                    Username <code>{account.username}</code>, Password <code>{account.password}</code>
+                </li>
+            ))}
+        </ul>
       </p>
 
       {formError && (

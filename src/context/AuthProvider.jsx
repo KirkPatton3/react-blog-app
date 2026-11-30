@@ -31,15 +31,24 @@ function AuthProvider({ children }) {
   }, [user]);
 
   async function login(username, password) {
-    const users = await getUsers();
-    const match = users.find(
-      (account) => account.username.toLowerCase() === username.toLowerCase(),
+
+    const account = DEMO_ACCOUNTS.find(
+        (demo) => demo.username.toLowerCase() === username.toLowerCase(),
     );
 
-    if (!match || password !== DEMO_PASSWORD) {
+    if (!account || password !== account.password) {
       return { success: false, message: 'Incorrect username or password.' };
     }
 
+    const users = await getUsers();
+    const match = users.find(
+        (apiUser) => apiUser.username === account.username
+    );
+
+    if (!match){
+        return { success: false, message: 'Incorrect username or password.' };
+    }
+    
     setUser({
       id: match.id,
       name: match.name,
