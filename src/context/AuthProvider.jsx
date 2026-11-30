@@ -49,12 +49,22 @@ function AuthProvider({ children }) {
         return { success: false, message: 'Incorrect username or password.' };
     }
 
+    
+    if(match){
     setUser({
       id: match.id,
       name: match.name,
       username: match.username,
       email: match.email,
     });
+    } else {
+    setUser({
+      id: account.username,
+      name: account.name ?? account.username,
+      username: account.username,
+      email: account.email ?? '',
+    });
+    }
     return { success: true };
   }
 
