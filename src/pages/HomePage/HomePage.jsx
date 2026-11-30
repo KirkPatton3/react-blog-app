@@ -7,12 +7,12 @@ const features = [
   {
     icon: 'menu_book',
     title: 'Read the latest posts',
-    text: 'Browse every post in one place, or jump straight to one from the Posts menu.',
+    text: 'See all posts in the All Posts tab or click on a specific title',
   },
   {
     icon: 'favorite',
     title: 'Like what you love',
-    text: 'Tap the heart on any post to show the writer a little appreciation.',
+    text: 'Use the like feature to show what posts you love',
   },
   {
     icon: 'forum',
