@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AuthContext, DEMO_PASSWORD } from './AuthContext.js';
+import { AuthContext, DEMO_ACCOUNTS } from './AuthContext.js';
 import { getUsers } from '../api/blogAPI.js';
 
 const STORAGE_KEY = 'blogUser';
@@ -48,7 +48,7 @@ function AuthProvider({ children }) {
     if (!match){
         return { success: false, message: 'Incorrect username or password.' };
     }
-    
+
     setUser({
       id: match.id,
       name: match.name,
