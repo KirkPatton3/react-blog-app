@@ -28,7 +28,7 @@ function HomePage() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <p className={styles.eyebrow}>Welcome to Kirks Blog</p>
-        <h2 className={styles.title}>Blog posts</h2>
+        <h2 className={styles.title}>Blog Posts</h2>
         <p className={styles.lead}>
           This is a place to browse through short blog posts and build a community in the comments!
         </p>
